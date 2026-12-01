@@ -171,6 +171,8 @@ footer{color:#56617F}
 .avatar{width:72px;height:72px;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--c,#3B6FE0);box-shadow:0 6px 18px -8px rgba(30,45,90,.45);transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;background:#F7F3EA}
 .avatar:hover,.card:hover .avatar{transform:scale(1.08) rotate(-3deg);box-shadow:0 10px 26px -10px rgba(30,45,90,.55)}
 .avatar.sm{width:40px;height:40px;border-width:2px;display:inline-block;vertical-align:-10px;margin-right:8px}
+.avatar.init{display:flex;align-items:center;justify-content:center;font-weight:800;font-size:28px;color:var(--c,#B87A00);line-height:1}
+.avatar.init.sm{font-size:16px}
 .face.front .avatar{margin-bottom:4px}
 .face.back .avatar.sm{margin-bottom:6px}
 .ohigh{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:0 0 18px}
@@ -199,7 +201,7 @@ footer{color:#56617F}
 .dyk.open .a{display:block;animation:fade .35s}
 .dyk.open .q::after{content:" · tap to hide"}
 .dyk:not(.open) .q::after{content:" · tap to reveal"}
-.accts{grid-template-columns:repeat(2,1fr);margin-bottom:8px}
+.accts{grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-bottom:8px}
 @media(max-width:860px){.grid,.rules,.accts{grid-template-columns:1fr}.hero{flex-direction:column;text-align:center}header h1{font-size:40px}}
 </style></head><body>
 <canvas id="confetti"></canvas>
@@ -232,7 +234,7 @@ footer{color:#56617F}
   </div>
 
   <h2>By account</h2>
-  <p class="cap">Headline numbers above are the combined total. Each account below.</p>
+  <p class="cap" id="accts-cap">Headline numbers above are the combined total from accounts with a first read. Account C is pending its first activity-page read.</p>
   <div class="grid accts">
     <div class="card" style="--c:var(--blue2)"><div class="inner">
       <div class="face front"><img class="avatar" src="assets/account-a.jpg" alt="Account A" width="72" height="72"/><div class="v"><span class="cu" data-k="a_lc_approved" data-to="417">0</span><small> of <span data-k="a_lc_sent">472</span></small></div>
@@ -263,6 +265,32 @@ footer{color:#56617F}
         <div class="li">Article requests<span data-k="a_az_requests">20</span></div>
         <div class="li">Created<span data-k="a_az_created">10</span></div>
         <div class="li">As of<span data-k="a_az_as_of">Nov 9, 11:04</span></div>
+        </div></div></div>
+    <div class="card" id="acct-c" style="--c:var(--gold,#FFD166)"><div class="inner">
+      <div class="face front"><div class="avatar init" aria-label="Account C">C</div>
+        <div class="c3-live" hidden>
+          <div class="v"><span class="cu" data-k="a_c3_approved" data-to="0">0</span><small> of <span data-k="a_c3_sent">0</span></small></div>
+          <h4><span data-k="a_c3_name">Account C</span></h4>
+          <p><span class="cu" data-k="a_c3_rate" data-to="0" data-dec="1">0</span>% approved · <span data-k="a_c3_created">0</span> of <span data-k="a_c3_requests">0</span> pages created</p>
+        </div>
+        <div class="c3-pending">
+          <h4><span data-k="a_c3_name">Account C</span></h4>
+          <p>Stats pending first read</p>
+        </div>
+        <div class="tap">TAP FOR DETAILS ↻</div></div>
+      <div class="face back"><div class="avatar init sm" aria-hidden="true">C</div><h5><span data-k="a_c3_name">Account C</span></h5>
+        <div class="c3-pending"><div class="mean" style="margin:0 0 10px"><b>What this means.</b> The third account. Stats pending first read.</div>
+        <div class="li">As of<span data-k="a_c3_as_of">pending first read</span></div></div>
+        <div class="c3-live" hidden>
+        <div class="mean" style="margin:0 0 10px"><b>What this means.</b> The third account. Counts come from its activity page reads.</div>
+        <div class="li">Edits sent<span data-k="a_c3_sent">0</span></div>
+        <div class="li">Approved<span data-k="a_c3_approved">0</span></div>
+        <div class="li">Rejected<span data-k="a_c3_rejected">0</span></div>
+        <div class="li">Approval rate<span><span data-k="a_c3_rate">0</span>%</span></div>
+        <div class="li">Article requests<span data-k="a_c3_requests">0</span></div>
+        <div class="li">Created<span data-k="a_c3_created">0</span></div>
+        <div class="li">As of<span data-k="a_c3_as_of">pending first read</span></div>
+        </div>
         </div></div></div>
   </div>
 
@@ -560,7 +588,7 @@ footer{color:#56617F}
   <p class="cap">Tap any card. Real numbers from this dashboard.</p>
   <div class="tfacts">
     <div class="tfact" tabindex="0" role="button"><div class="q">Why the encyclopedia?</div><div class="a">Better pages feed the content that future learning tools draw on. Better sources, better answers.</div></div>
-    <div class="tfact" tabindex="0" role="button"><div class="q">Two accounts</div><div class="a">Account A and Account B together: <span data-k="g_approved">720</span> of <span data-k="g_sent">805</span> edits approved (<span data-k="g_rate">89.4</span>%). <span data-k="g_created">40</span> new pages from <span data-k="g_requests">69</span> requests.</div></div>
+    <div class="tfact" tabindex="0" role="button"><div class="q">Three accounts</div><div class="a">Account A, Account B and Account C. Combined from accounts with a first read: <span data-k="g_approved">720</span> of <span data-k="g_sent">805</span> edits approved (<span data-k="g_rate">89.4</span>%). <span data-k="g_created">40</span> new pages from <span data-k="g_requests">69</span> requests.</div></div>
     <div class="tfact" tabindex="0" role="button"><div class="q">Outreach pulse</div><div class="a"><span data-k="o_x_total">484</span> X posts across three outlets, <span data-k="o_cc_tips">123</span> tip-offs, and <span data-k="o_ss">221</span> Substack comments. Personal notes, not spam.</div></div>
   </div>
 
@@ -581,7 +609,7 @@ footer{color:#56617F}
 <footer><span>Every number comes from project records and live page checks. Updated <span data-k="updated_label">Nov 3, 15:30</span> Israel time.</span><span>Built as a team, with you in charge.</span></footer>
 </div>
 
-<!--DATA-START--><script id="dash-data" type="application/json">{"g_sent":1302,"g_approved":1171,"g_in_review":0,"g_rate":89.9,"g_review_line":"Zero still waiting for review.","hist":[["Oct 5",26,9],["Oct 6",68,46],["Oct 7",69,52],["Oct 8",93,75],["Oct 9",98,79],["Oct 12",112,91],["Oct 13",112,91],["Oct 14",121,100],["Oct 16",125,104],["Oct 19",137,113],["Oct 20",148,122],["Oct 21",171,140],["Oct 22",192,158],["Oct 23",215,181],["Oct 26",216,182],["Oct 27",241,206],["Oct 28",241,206],["Oct 29",306,267],["Oct 30",319,279],["Nov 2",332,292],["Nov 3",375,328],["Nov 4",461,406],["Nov 5",468,413],["Nov 9",498,442],["Nov 10",503,447],["Nov 11",503,447],["Nov 12",504,448],["Nov 13",504,448],["Nov 18",539,475],["Nov 19",578,510],["Nov 20",585,514],["Nov 23",585,514],["Nov 25",585,514],["Nov 26",615,541],["Nov 27",624,550],["Nov 30",642,563],["Dec 1",659,578]],"r0_lab":"Oct 5, first check","r0_txt":"9 of 26","r0_w":34.6,"r1_lab":"Oct 14","r1_txt":"100 of 121","r1_w":82.6,"r2_lab":"Dec 1, latest","r2_txt":"578 of 659","r2_w":87.7,"g_requests":217,"g_created":141,"g_pages_improved":417,"top":[["Muslim Brotherhood","https://grokipedia.com/page/Muslim_Brotherhood",14],["Hamas","https://grokipedia.com/page/Hamas",13],["Roy Altman","https://grokipedia.com/page/Roy_Altman",12],["Council on American–Islamic Relations","https://grokipedia.com/page/Council_on_American%E2%80%93Islamic_Relations",9],["Popular Front for the Liberation of Palestine","https://grokipedia.com/page/Popular_Front_for_the_Liberation_of_Palestine",8],["Al-Awda, The Palestine Right to Return Coalition","https://grokipedia.com/page/Al-Awda_The_Palestine_Right_to_Return_Coalition",8]],"g_sov_approved":4,"map_articles":1020,"map_matched":956,"map_missing":36,"pages":[["Tom Fletcher (diplomat)","Tom_Fletcher_(diplomat)",114],["Solicitors Disciplinary Tribunal","Solicitors_Disciplinary_Tribunal",105],["Mark Goldfeder","Mark_Goldfeder",104],["Karl Skorecki","Karl_Skorecki",97],["Israeli Sociological Society","Israeli_Sociological_Society",91],["Resist, Inc.","Resist_Inc.",86],["No Azure for Apartheid","No_Azure_for_Apartheid",86],["Dimitri Lascaris","Dimitri_Lascaris",86],["Charlotte Kates","Charlotte_Kates",85],["Al-Awda, The Palestine Right to Return Coalition","Al-Awda_The_Palestine_Right_to_Return_Coalition",81],["Ahmed Alnaouq","Ahmed_Alnaouq",78],["David Collier","David_Collier_(journalist)",78],["Global March to Gaza","2025_Global_March_to_Gaza",72],["Ben M. Freeman","Ben_M._Freeman",71],["United Liberation Front for Palestine","United_Liberation_Front_for_Palestine",70],["Jaldia Abubakra","Jaldia_Abubakra",66],["Saif Abukeshek","Saif_Abukeshek",57],["Wisam Rafeedie","Wisam_Rafeedie",50]],"top_ref_title":"Tom Fletcher (diplomat)","top_ref_n":114,"pages_checked_label":"Dec 1","o_cc_x":250,"o_cc_replies":183,"o_cc_orig":28,"o_cc_from":"Sep 27","o_cc_to":"Nov 14","o_cc_tips":193,"o_cc_tip_articles":58,"o_ss":360,"o_ss_writers":156,"o_ig_like":49,"o_ig_follow":14,"o_ig_comment":13,"o_ig_total":76,"o_fi_x":229,"o_fi_from":"Sep 30","o_fi_to":"Nov 30","o_fw_x":146,"o_fw_from":"Oct 4","o_fw_to":"Nov 15","o_x_total":625,"w_cc":100.0,"w_fi":91.6,"w_fw":58.4,"updated_at":"2026-12-01T13:58+02:00","updated_label":"Dec 1, 13:58","a_lc_name":"Account A","a_lc_sent":659,"a_lc_approved":578,"a_lc_rejected":81,"a_lc_rate":87.7,"a_lc_requests":138,"a_lc_created":82,"a_lc_as_of":"Dec 1, 08:57","a_lc_as_of_iso":"2026-12-01T08:57:00+02:00","a_az_name":"Account B","a_az_sent":643,"a_az_approved":593,"a_az_rejected":50,"a_az_rate":92.2,"a_az_requests":79,"a_az_created":59,"a_az_as_of":"Dec 1, 13:58","a_az_as_of_iso":"2026-12-01T13:58:30+02:00","a_az_rate_shown":"92%","g_rejected":131,"g_accounts":2,"g_hero_sub":"edits approved across both accounts","g_pages_improved_note":"Account A only","g_hist_note":"Account A only","o_cc_share":40.0,"o_fi_share":36.6,"o_fw_share":23.4,"o_tips_per_article":3.3,"o_cc_reply_share":86.7,"o_cc_orig_share":13.3,"o_dyk":"193 tip-offs about 58 articles · 360 Substack comments across 156 writers"}</script><!--DATA-END-->
+<!--DATA-START--><script id="dash-data" type="application/json">{"g_sent":1305,"g_approved":1174,"g_in_review":0,"g_rate":90.0,"g_review_line":"Zero still waiting for review.","hist":[["Oct 5",26,9],["Oct 6",68,46],["Oct 7",69,52],["Oct 8",93,75],["Oct 9",98,79],["Oct 12",112,91],["Oct 13",112,91],["Oct 14",121,100],["Oct 16",125,104],["Oct 19",137,113],["Oct 20",148,122],["Oct 21",171,140],["Oct 22",192,158],["Oct 23",215,181],["Oct 26",216,182],["Oct 27",241,206],["Oct 28",241,206],["Oct 29",306,267],["Oct 30",319,279],["Nov 2",332,292],["Nov 3",375,328],["Nov 4",461,406],["Nov 5",468,413],["Nov 9",498,442],["Nov 10",503,447],["Nov 11",503,447],["Nov 12",504,448],["Nov 13",504,448],["Nov 18",539,475],["Nov 19",578,510],["Nov 20",585,514],["Nov 23",585,514],["Nov 25",585,514],["Nov 26",615,541],["Nov 27",624,550],["Nov 30",642,563],["Dec 1",659,578]],"r0_lab":"Oct 5, first check","r0_txt":"9 of 26","r0_w":34.6,"r1_lab":"Oct 14","r1_txt":"100 of 121","r1_w":82.6,"r2_lab":"Dec 1, latest","r2_txt":"578 of 659","r2_w":87.7,"g_requests":220,"g_created":143,"g_pages_improved":417,"top":[["Muslim Brotherhood","https://grokipedia.com/page/Muslim_Brotherhood",14],["Hamas","https://grokipedia.com/page/Hamas",13],["Roy Altman","https://grokipedia.com/page/Roy_Altman",12],["Council on American–Islamic Relations","https://grokipedia.com/page/Council_on_American%E2%80%93Islamic_Relations",9],["Popular Front for the Liberation of Palestine","https://grokipedia.com/page/Popular_Front_for_the_Liberation_of_Palestine",8],["Al-Awda, The Palestine Right to Return Coalition","https://grokipedia.com/page/Al-Awda_The_Palestine_Right_to_Return_Coalition",8]],"g_sov_approved":4,"map_articles":1020,"map_matched":956,"map_missing":36,"pages":[["Tom Fletcher (diplomat)","Tom_Fletcher_(diplomat)",114],["Solicitors Disciplinary Tribunal","Solicitors_Disciplinary_Tribunal",105],["Mark Goldfeder","Mark_Goldfeder",104],["Karl Skorecki","Karl_Skorecki",97],["Israeli Sociological Society","Israeli_Sociological_Society",91],["Resist, Inc.","Resist_Inc.",86],["No Azure for Apartheid","No_Azure_for_Apartheid",86],["Dimitri Lascaris","Dimitri_Lascaris",86],["Charlotte Kates","Charlotte_Kates",85],["Al-Awda, The Palestine Right to Return Coalition","Al-Awda_The_Palestine_Right_to_Return_Coalition",81],["Ahmed Alnaouq","Ahmed_Alnaouq",78],["David Collier","David_Collier_(journalist)",78],["Global March to Gaza","2025_Global_March_to_Gaza",72],["Ben M. Freeman","Ben_M._Freeman",71],["United Liberation Front for Palestine","United_Liberation_Front_for_Palestine",70],["Jaldia Abubakra","Jaldia_Abubakra",66],["Saif Abukeshek","Saif_Abukeshek",57],["Wisam Rafeedie","Wisam_Rafeedie",50]],"top_ref_title":"Tom Fletcher (diplomat)","top_ref_n":114,"pages_checked_label":"Dec 2","o_cc_x":250,"o_cc_replies":183,"o_cc_orig":28,"o_cc_from":"Sep 27","o_cc_to":"Nov 14","o_cc_tips":198,"o_cc_tip_articles":59,"o_ss":367,"o_ss_writers":159,"o_ig_like":49,"o_ig_follow":14,"o_ig_comment":13,"o_ig_total":76,"o_fi_x":233,"o_fi_from":"Sep 30","o_fi_to":"Dec 1","o_fw_x":146,"o_fw_from":"Oct 4","o_fw_to":"Nov 15","o_x_total":629,"w_cc":100.0,"w_fi":93.2,"w_fw":58.4,"updated_at":"2026-12-02T01:55+02:00","updated_label":"Dec 2, 01:55","a_lc_name":"Account A","a_lc_sent":659,"a_lc_approved":578,"a_lc_rejected":81,"a_lc_rate":87.7,"a_lc_requests":138,"a_lc_created":82,"a_lc_as_of":"Dec 1, 08:57","a_lc_as_of_iso":"2026-12-01T08:57:00+02:00","a_az_name":"Account B","a_az_sent":646,"a_az_approved":596,"a_az_rejected":50,"a_az_rate":92.3,"a_az_requests":82,"a_az_created":61,"a_az_as_of":"Dec 2, 01:55","a_az_as_of_iso":"2026-12-02T01:55:38+02:00","a_az_rate_shown":"92%","g_rejected":131,"g_accounts":3,"g_hero_sub":"edits approved across Account A, Account B and Account C","g_pages_improved_note":"Account A only","g_hist_note":"Account A only","o_cc_share":39.7,"o_fi_share":37.0,"o_fw_share":23.2,"o_tips_per_article":3.4,"o_cc_reply_share":86.7,"o_cc_orig_share":13.3,"o_dyk":"198 tip-offs about 59 articles · 367 Substack comments across 159 writers","a_c3_name":"Account C","a_c3_pending":true,"a_c3_sent":0,"a_c3_approved":0,"a_c3_rejected":0,"a_c3_rate":0,"a_c3_requests":0,"a_c3_created":0,"a_c3_as_of":"pending first read","a_c3_as_of_iso":"","a_c3_rate_shown":""}</script><!--DATA-END-->
 <script>
 const D=JSON.parse(document.getElementById('dash-data').textContent);const DATA={pages:D.pages,top:D.top,hist:D.hist};
 
@@ -590,6 +618,7 @@ const fmt=v=>typeof v==='number'?v.toLocaleString('en-US'):String(v);
 document.querySelectorAll('[data-k]').forEach(el=>{const v=D[el.dataset.k];if(v===undefined||v===null)return;if(el.classList.contains('cu'))el.dataset.to=v;else el.textContent=fmt(v)});
 document.querySelectorAll('[data-kw]').forEach(el=>{const v=D[el.dataset.kw];if(typeof v==='number')el.style.setProperty('--w',v+'%')});
 document.querySelectorAll('[data-kx]').forEach(el=>{const v=D[el.dataset.kx];if(typeof v==='number')el.dataset.w=v});
+(function(){const pending=!!D.a_c3_pending;document.querySelectorAll('.c3-pending').forEach(el=>{el.hidden=!pending});document.querySelectorAll('.c3-live').forEach(el=>{el.hidden=pending});const cap=document.getElementById('accts-cap');if(cap)cap.textContent=pending?'Headline numbers above are the combined total from accounts with a first read. Account C is pending its first activity-page read.':'Headline numbers above are the combined total. Each account below.';})();
 const G=s=>s.startsWith('http')?s:'https://grokipedia.com/page/'+s;
 document.getElementById('pagelist').innerHTML='<p style="font-size:12.5px;color:var(--mute);margin-bottom:6px">'+DATA.pages.length+' we matched to our requests and checked live'+(D.pages_checked_label?' on '+D.pages_checked_label:'')+'</p>'+DATA.pages.map(p=>`<div class="li"><a target="_blank" href="${G(p[1])}">${p[0]}</a><span>${p[2]} refs</span></div>`).join('');
 document.getElementById('reflist').innerHTML=DATA.pages.slice(0,5).map(p=>`<div class="li"><a target="_blank" href="${G(p[1])}">${p[0]}</a><span>${p[2]}</span></div><div class="bar" style="--w:${p[2]/(DATA.pages[0]?DATA.pages[0][2]:1)*100}%"></div>`).join('');
@@ -689,7 +718,7 @@ const GUIDE=[
  {t:'What this is',b:'Two projects, one team. We improve encyclopedia pages that people and learning tools draw on, and we help real reporting reach the people who care.'},
  {t:'Why the encyclopedia',b:'Better sourced pages mean better answers later. The work feeds content that future learning tools draw on.'},
  {t:'How an edit is born',b:'Find a gap. Match a source. Check every fact. A person approves. Then Grokipedia\'s own reviewers decide.'},
- {t:'Two accounts',b:'Account A and Account B send edits. Combined: '+D.g_approved+' of '+D.g_sent+' approved ('+D.g_rate+'%). '+D.g_created+' new pages from '+D.g_requests+' requests.'},
+ {t:'Three accounts',b:'Account A, Account B and Account C send edits. Combined from accounts with a first read: '+D.g_approved+' of '+D.g_sent+' approved ('+D.g_rate+'%). '+D.g_created+' new pages from '+D.g_requests+' requests.'},
  {t:'Outreach gets equal time',b:'The next cards are the full outreach tour. Preview: '+D.o_x_total+' X posts, '+D.o_cc_tips+' tip-offs, '+D.o_ss+' Substack comments across three brands.'},
  {t:'Who you talk to',b:'Butler is your main contact. Grokmeister runs the encyclopedia lane. Fixer unsticks problems. Specialists pass the work along.'},
  {t:'You\'re in charge',b:'One bundled ask. Approve once. Short handoffs. Say yes to any lead and the whole team knows.'}
@@ -800,7 +829,7 @@ document.querySelectorAll('[data-brand]').forEach(card=>{
 const LEADS={
  butler:{title:'🎩 Butler',role:'Main contact',about:'Your day-to-day contact. Bundles questions into one ask, and carries your yes or no back to the whole team.',flow:'You → Butler → any lead or specialist',projects:['all','g','cc','fi','fw'],
   stats:()=>[{l:'Role',v:'Main contact'},{l:'Talks to',v:'You + every lead'}]},
- gm:{title:'📚 Grokmeister',role:'Runs the encyclopedia lane',about:'Owns encyclopedia edits, page requests, and tracking results for Account A and Account B.',flow:'You / Butler → Grokmeister → Find → Match → Edit → Submit → Track',projects:['all','g'],
+ gm:{title:'📚 Grokmeister',role:'Runs the encyclopedia lane',about:'Owns encyclopedia edits, page requests, and tracking results for Account A, Account B and Account C.',flow:'You / Butler → Grokmeister → Find → Match → Edit → Submit → Track',projects:['all','g'],
   stats:()=>[{l:'Edits approved',v:fmt(D.g_approved)+' of '+fmt(D.g_sent)},{l:'Approval rate',v:D.g_rate+'%'},{l:'New pages',v:fmt(D.g_created)+' of '+fmt(D.g_requests)}]},
  fixer:{title:'🔧 Fixer',role:'Fixes problems',about:'Steps in when something is stuck: access, broken flows, or urgent pauses so the rest of the team can keep moving.',flow:'Any lead → Fixer → unblocked specialist or paused outreach',projects:['all','g','cc','fi','fw'],
   stats:()=>[{l:'Role',v:'Fixes problems'},{l:'Example',v:"Paused The Fiscalist when usage hit 99%"}]}
